@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ejercicio 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1 class="title">Ejercicio 1</h1>
+      <p class="subtitle">Compra de tarros de pintura</p>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="form">
+        <label>Nombre</label>
+        <input type="text" name="nombre" placeholder="Ingrese su nombre" required>
+
+        <label>Edad</label>
+        <input type="number" name="edad" placeholder="Ingrese su edad" min="0" required>
+
+        <label>Cantidad de tarros</label>
+        <input type="number" name="tarros" placeholder="Ingrese cantidad" min="1" required>
+
+        <button class="btn btn-primary" type="submit">Calcular</button>
+        <a class="btn btn-light" href="/">Volver</a>
+      </form>
+
+      <div class="note">
+        <p><b>Reglas de descuento:</b></p>
+        <ul>
+          <li>Menor de 18: 0%</li>
+          <li>18 a 30: 15%</li>
+          <li>Mayor de 30: 25%</li>
+        </ul>
+        <p><b>Precio por tarro:</b> $9000</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ejercicio 2</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1 class="title">Ejercicio 2</h1>
+      <p class="subtitle">Login de usuarios</p>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="form">
+        <label>Usuario</label>
+        <input type="text" name="usuario" placeholder="Ingrese usuario" required>
+
+        <label>Contraseña</label>
+        <input type="password" name="password" placeholder="Ingrese contraseña" required>
+
+        <button class="btn btn-secondary" type="submit">Ingresar</button>
+        <a class="btn btn-light" href="/">Volver</a>
+      </form>
+
+      <div class="note">
+        <p><b>Usuarios registrados:</b></p>
+        <ul>
+          <li>juan / admin</li>
+          <li>pepe / user</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
